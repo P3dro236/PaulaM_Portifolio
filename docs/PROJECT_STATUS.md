@@ -1,0 +1,64 @@
+## [2026-11-28 17:07] — Alinhamento (/grill-me) & Setup Inicial da Base
+- **O que foi feito:**
+  - Concluído o alinhamento `/grill-me` com o solicitante cobrindo estrutura do repositório, referências, pendências de conteúdo (`[PENDENTE]`), curadoria do Hero, política de PDF, stack técnica e portabilidade de deploy.
+  - Reorganizado o workspace para a raiz `C:\Users\pedro\Desktop\PaulaM`: movidos `docs/` e `references/` (contendo `PAULA M.MIOTTO.pdf` e `Academico (28_11_2026 16：30：51).html`) para a raiz e removida a pasta intermediária `paula-miotto-portfolio-docs/`.
+  - Criado `.gitignore` ignorando `references/` (evita versionar HTML de terceiros e PDF bruto), `node_modules/` e `dist/`.
+  - Inicializado o projeto base Vite + React (JavaScript `.jsx`/`.js`) + Tailwind CSS v4 (`@tailwindcss/vite` + `@theme` em `src/index.css`) + ESLint flat config, com Google Fonts (`Cormorant Garamond` e `Barlow`), tokens semânticos da cartela da Paula, suporte a `prefers-reduced-motion` e helper portável `src/utils/assetUrl.js`.
+  - Atualizado `docs/ARCHITECTURE_AND_DESIGN.md` refletindo Tailwind v4, `base: './'`, `assetUrl.js`, proibição de botão de download do PDF e curadoria confirmada do Hero.
+- **Arquivos afetados:**
+  - `.gitignore`
+  - `package.json`, `package-lock.json`
+  - `vite.config.js`, `eslint.config.js`, `index.html`
+  - `src/index.css`, `src/main.jsx`, `src/App.jsx`, `src/utils/assetUrl.js`
+  - `docs/ARCHITECTURE_AND_DESIGN.md`, `docs/PROJECT_STATUS.md`
+  - Diretórios movidos para a raiz: `docs/`, `references/`
+- **Decisões tomadas:**
+  - **Raiz do projeto:** `C:\Users\pedro\Desktop\PaulaM` (sem pasta intermediária).
+  - **Referências:** `PAULA M.MIOTTO.pdf` é a fonte exclusiva de conteúdo e mídia; o HTML de referência em `references/` serve como inspiração de formato/ritmo estrutural (com animações drasticamente reduzidas e zero conteúdo/mídia de terceiros).
+  - **Download do PDF:** Não oferecer botão de download do PDF no site; manter `PAULA M.MIOTTO.pdf` restrito a `references/`.
+  - **Pendências (`[PENDENTE]`):**
+    - E-mail: exibir `contatodimiotto@gmail.com` mantendo flag/aviso de conferência (`o` vs `0` no PDF) e apenas E-mail + Instagram `@di_miotto`.
+    - Seção Sobre (`#sobre`): bloco editorial `[PENDENTE]` para biografia + moldura discreta opcional `[PENDENTE]` para retrato, configuráveis em `src/data/identity.js`.
+    - Acessórios sem `///`: manter rótulos descritivos atuais (`Bucket Hat` e `Bolsa Autoral em Courino`) e Lookbook *Fiore D' Estate* numerado `01/11` a `11/11`, todos editáveis em `src/data/`.
+  - **Âncora visual do Hero:** Dupla contrastante (Kaftan real *Raízes Vivas* no manequim + croqui autoral recortado) + Sumário Curatorial interativo `01–05`.
+  - **Stack & Deploy:** JavaScript puro (`.jsx`/`.js`), Vite 6 + React 19 + Tailwind CSS v4 (`@tailwindcss/vite`), `npm`, `base: './'` + `assetUrl()` via `import.meta.env.BASE_URL` para portabilidade entre Vercel, Netlify e GitHub Pages.
+- **Validações executadas:**
+  - `npm install` (0 vulnerabilidades)
+  - `npm run lint` (0 erros, 0 warnings)
+  - `npm run build` (build de produção concluído em 848ms)
+- **Pendências para o próximo agente:**
+  - **Agente A:** Criar `scripts/extract-pdf-assets.py`, extrair e deduplicar as imagens de `references/PAULA M.MIOTTO.pdf` para `public/assets/` conforme o mapa da Seção 4 de `docs/CONTENT.md` (garantindo o rosto tampado em *Alegria em cores*), e gerar os módulos de dados em `src/data/*.js`.
+  - **Agentes B, C e D:** Inspecionar estrutura/ritmo do HTML de referência em `references/` (sem copiar conteúdo nem excesso de animações), carregar obrigatoriamente a skill `unslop` e construir todas as seções, modais (`LookDetailModal`, `EditorialLightbox`), QA e Code Review independente.
+
+
+## [2026-11-28 18:57] — Implementação Completa, Validação E2E (138/138) & Code Review Independente (APROVADO)
+- **O que foi feito:**
+  - **Extração e deduplicação de mídia do PDF (`scripts/extract-pdf-assets.mjs` + `scripts/lib/cdp.mjs`):** Extraídos e validados todos os **74 assets** originais de `references/PAULA M.MIOTTO.pdf` para `public/assets/`, preservando transparência `/SMask` RGBA em PNGs, recortes reais de clip-box do Canva (`tecnico`, `alegria-ilustra-*`, `simbolos-adinkra`), deduplicação por SHA-1 das **11 fotos únicas** do Lookbook *Fiore D' Estate* (`editorial-01.jpg` a `editorial-11.jpg`) e composição vetorial do círculo de privacidade `#A29DC0` (`cx=536.76, cy=227.40, r=124.89`) sobre `public/assets/acessorios/alegria-entrega-rosto-tampado.jpg` (verificado visualmente e via scan de pixels em canvas).
+  - **Camada de dados e hooks (`src/data/*.js`, `src/hooks/`):** Criados `identity.js`, `colorPalette.js`, `capsuleOI27.js`, `fioreEstate.js`, `raizesVivas.js`, `accessories.js` (100% fiéis a `docs/CONTENT.md`, com todos os caminhos resolvidos por `assetUrl()`), além de `useRevealOnce.js` (`threshold: 0`, single-shot, compatível com `prefers-reduced-motion`) e `useAccessibleDialog.js` (scroll lock, focus trap e restauração de foco desacoplados da navegação por índice).
+  - **Design System (`unslop`), componentes compartilhados e 8 seções editoriais:** Aplicada a skill `unslop` (Direção Visual em 5 linhas + 9 passes). Implementados `TopNav` (drawer mobile em overlay com retorno de foco no `Escape`), `SectionHeader`, `PendingNotice`, `SwatchBar`, `LookCard`, `LookDetailModal` (com suporte à *Miniatura Confeccionada* no Look `/04` de O-I 27), `EditorialLightbox` (`object-contain`), `Footer` (crédito exclusivo `https://github.com/P3dro236`), e as 8 seções (`HeroSection`, `AboutSection`, `ColorPaletteSection`, `CapsuleOI27Section`, `FioreEstateSection`, `RaizesVivasSection`, `AccessoriesSection`, `ContactSection`) + `App.jsx` e favicon SVG inline `PM` em `index.html`.
+  - **Suíte E2E headless Chrome CDP (`tests/e2e/run.mjs` + Tiers 1–4):** Concluído o runner `tests/e2e/run.mjs`, adicionados testes de regressão `T2-F10-14` (`667×375` paisagem) e `T2-F10-15` (duplo `Enter` no botão *Próximo* de `LookDetailModal`) e estendido `eslint.config.js` para incluir `**/*.mjs`.
+  - **Code Review independente (2 rodadas via subagente somente leitura `code-reviewer`):** Rodada 1 identificou `2 ALTO`, `4 MÉDIO` e `3 BAIXO` (acoplamento de `activeIndex` no ciclo de vida dos modais, `threshold` de `useRevealOnce` em viewports curtos, duplicação de diálogo, fallback de cópia de e-mail, contraste de `:focus-visible` em fundos escuros, acoplamento de `scripts/` com `tests/` e ajustes semânticos/limpeza); todos foram corrigidos, revalidados e **APROVADOS** na Rodada 2 (`0 CRÍTICO`, `0 ALTO`, `0 MÉDIO`, `0 BAIXO`).
+- **Arquivos afetados:**
+  - `index.html`, `eslint.config.js`, `src/index.css`, `src/App.jsx`
+  - `scripts/extract-pdf-assets.mjs`, `scripts/lib/cdp.mjs`
+  - `public/assets/**/*` (74 arquivos extraídos de `references/PAULA M.MIOTTO.pdf`)
+  - `src/hooks/useRevealOnce.js`, `src/hooks/useAccessibleDialog.js`
+  - `src/data/{identity,colorPalette,capsuleOI27,fioreEstate,raizesVivas,accessories}.js`
+  - `src/components/{TopNav,SectionHeader,PendingNotice,SwatchBar,LookCard,LookDetailModal,EditorialLightbox,Footer}.jsx`
+  - `src/sections/{HeroSection,AboutSection,ColorPaletteSection,CapsuleOI27Section,FioreEstateSection,RaizesVivasSection,AccessoriesSection,ContactSection}.jsx`
+  - `tests/e2e/run.mjs`, `tests/e2e/lib/cdp.mjs`, `tests/e2e/specs/tier2-boundary-cases.mjs`
+  - `docs/PROJECT_STATUS.md`
+- **Decisões tomadas:**
+  - Extraído `useAccessibleDialog.js` para isolar ciclo de vida do diálogo (`[isOpen]`) da navegação por teclado (`[activeIndex]`), evitando roubo de foco ao navegar com `Enter`/`Space`.
+  - Mantido `threshold: 0` no `useRevealOnce` para garantir revelação imediata de seções longas em mobile paisagem (`667×375`).
+  - Aplicado indicador `:focus-visible` em `#EFEBE2` sobre superfícies escuras (`#101820`, `#1E1714` e `EditorialLightbox`) para contraste WCAG ~15:1.
+  - Desacoplado `scripts/lib/cdp.mjs` da suíte `tests/e2e/`.
+- **Validações executadas:**
+  - `npm run lint` (`.js`, `.jsx` e `.mjs`): **0 erros, 0 warnings**
+  - `npm run build`: **sucesso em 1.05s** (`dist/index.html`, CSS 34.37 kB, JS 306.35 kB)
+  - `node tests/e2e/run.mjs`: **138/138 testes E2E aprovados (0 falhas)** cobrindo fidelidade de conteúdo, privacidade (`#A29DC0` em canvas), atribuição exclusiva no `Footer`, proibição de PDF, zero conteúdo de terceiros, responsividade (`375×812`, `667×375`, `768×1024`, `1280×800`, `1440×900`), `prefers-reduced-motion` e acessibilidade por teclado.
+  - Inspeção visual de capturas desktop (`1440×900`) e mobile (`375×812`) + Code Review independente **APROVADO** (Rodada 2).
+- **Pendências reais de conteúdo (`[PENDENTE]` para confirmação da autora antes do deploy):**
+  - Biografia e retrato opcional na seção `#sobre` (configuráveis em `src/data/identity.js`).
+  - Confirmação da grafia do e-mail (`contatodimiotto@gmail.com` com letra `o` vs `contatodimiott0@gmail.com` com dígito `0` na camada de texto do PDF).
+  - Confirmação opcional de títulos `///` para `Bucket Hat` e `Bolsa Autoral em Courino` (atualmente mantidos com os rótulos descritivos do PDF em `src/data/accessories.js`).
