@@ -121,9 +121,11 @@ export default function ContactSection() {
                 </button>
               </div>
 
-              <p className="text-xs leading-relaxed text-ink-muted border-l border-[var(--hairline)] pl-3">
-                {IDENTITY.emailVerificationNotice}
-              </p>
+              {IDENTITY.emailVerificationNotice && (
+                <p className="text-xs leading-relaxed text-ink-muted border-l border-[var(--hairline)] pl-3">
+                  {IDENTITY.emailVerificationNotice}
+                </p>
+              )}
             </div>
 
             {/* Instagram */}

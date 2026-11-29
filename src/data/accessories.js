@@ -48,9 +48,9 @@ export const ACCESSORIES = {
       id: 'bucket-hat',
       yearLabel: '/ 25',
       category: 'Impacto Social',
-      prefix: null,
+      prefix: '///',
       title: 'Bucket Hat',
-      pendingTitleNote: 'Rótulo descritivo mantido conforme PDF (sem título /// próprio).',
+      pendingTitleNote: null,
       subtitle: 'Doação hospitalar',
       description:
         'Bucket hat desenvolvido em um projeto acadêmico de Design de Moda, destinado à doação a um hospital oncológico. A peça foi confeccionada com o propósito de unir funcionalidade, criatividade e responsabilidade social, contribuindo para uma iniciativa solidária por meio do design e da produção artesanal.',
@@ -110,9 +110,9 @@ export const ACCESSORIES = {
       id: 'bolsa-courino',
       yearLabel: '/ 26',
       category: 'Bolsa Autoral',
-      prefix: null,
+      prefix: '///',
       title: 'Bolsa Autoral em Courino',
-      pendingTitleNote: 'Rótulo descritivo mantido conforme PDF (sem título /// próprio).',
+      pendingTitleNote: null,
       subtitle: 'Modelagem hobo minimalista',
       description:
         'Bolsa autoral confeccionada em courino, desenvolvida a partir de uma proposta minimalista e funcional. A peça valoriza a simplicidade estética, com design versátil e acabamento que reforça sua identidade contemporânea.',

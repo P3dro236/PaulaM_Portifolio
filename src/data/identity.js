@@ -1,19 +1,33 @@
 import { assetUrl } from '../utils/assetUrl.js';
 
+/**
+ * Controle de visibilidade da seção `#sobre` (Biografia + Retrato).
+ *
+ * COMO REMONTAR A SEÇÃO `#sobre` NO FUTURO:
+ * 1. Altere `ABOUT_SECTION_ENABLED` abaixo para `true` (isso reativa `<AboutSection />` em `src/App.jsx`
+ *    e restaura automaticamente o link "Sobre" na barra de navegação).
+ * 2. Em `IDENTITY.bio`: defina `pending: false` e preencha `paragraphs` com os parágrafos reais da autora.
+ * 3. Em `IDENTITY.portrait`:
+ *    - Para exibir foto de retrato: salve a imagem em `public/assets/` (ex.: `public/assets/retrato-paula.jpg`),
+ *      defina `pending: false`, `showFrame: true` e `src: assetUrl('assets/retrato-paula.jpg')`.
+ *    - Para manter a seção apenas tipográfica (sem moldura): defina `showFrame: false`.
+ */
+const ABOUT_SECTION_ENABLED = false;
+
 export const IDENTITY = {
+  showAboutSection: ABOUT_SECTION_ENABLED,
   name: 'PAULA M.MIOTTO',
   monogram: 'PM',
   documentType: 'PORTFÓLIO',
   role: 'Design de Moda',
   location: 'Goiânia, GO',
-  email: 'contatodimiotto@gmail.com',
-  emailVerificationNotice:
-    '[PENDENTE DE CONFIRMAÇÃO] Na camada de texto da p. 1 do PDF consta "contatodimiott0@gmail.com" (dígito 0 no lugar da letra "o"). Confirmar grafia com a autora antes do deploy.',
+  email: 'contatodimiott0@gmail.com',
+  emailVerificationNotice: null,
   instagram: {
     handle: '@di_miotto',
     url: 'https://instagram.com/di_miotto',
   },
-  // Para publicar a biografia e o retrato reais da autora, edite os blocos bio/portrait abaixo.
+  // Quando `ABOUT_SECTION_ENABLED` for `true`, preencha `bio` e `portrait` abaixo.
   bio: {
     pending: true,
     label: '[PENDENTE — Biografia em preenchimento pela autora]',
@@ -22,7 +36,7 @@ export const IDENTITY = {
   },
   portrait: {
     pending: true,
-    showFrame: true,
+    showFrame: false,
     label: '[PENDENTE — Retrato autoral]',
     note: 'Moldura opcional reservada para retrato institucional da autora.',
     src: null,
@@ -87,7 +101,7 @@ export const IDENTITY = {
     },
   ],
   navLinks: [
-    { label: 'Sobre', href: '#sobre' },
+    ...(ABOUT_SECTION_ENABLED ? [{ label: 'Sobre', href: '#sobre' }] : []),
     { label: 'Cartela', href: '#cartela' },
     { label: 'O-I 27', href: '#colecao-oi27' },
     { label: 'Fiore', href: '#fiore-destate' },

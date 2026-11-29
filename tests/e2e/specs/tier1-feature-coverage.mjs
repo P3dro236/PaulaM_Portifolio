@@ -85,15 +85,19 @@ export function registerTier1Tests(test) {
     assert.ok(hasPm, 'Expected visible PM monogram link/button inside <nav>');
   });
 
-  test('T1-F1-04', { tier: 1, feature: 'F1', title: '<nav> contains all 7 section anchor hrefs' }, async (ctx) => {
+  test('T1-F1-04', { tier: 1, feature: 'F1', title: '<nav> contains all 6 active section anchor hrefs (omits hidden #sobre)' }, async (ctx) => {
     await ensureTier1Loaded(ctx);
-    const expectedHrefs = ['#sobre', '#cartela', '#colecao-oi27', '#fiore-destate', '#raizes-vivas', '#acessorios', '#contato'];
-    const missing = await ctx.cdp.callFunction((hrefs) => {
+    const expectedHrefs = ['#cartela', '#colecao-oi27', '#fiore-destate', '#raizes-vivas', '#acessorios', '#contato'];
+    const result = await ctx.cdp.callFunction((hrefs) => {
       const nav = document.querySelector('nav');
-      if (!nav) return hrefs;
-      return hrefs.filter((href) => !nav.querySelector(`a[href="${href}"]`));
+      if (!nav) return { missing: hrefs, hasSobre: false };
+      return {
+        missing: hrefs.filter((href) => !nav.querySelector(`a[href="${href}"]`)),
+        hasSobre: Boolean(nav.querySelector('a[href="#sobre"]')),
+      };
     }, expectedHrefs);
-    assert.equal(missing.length, 0, `Missing <nav> anchor links: ${missing.join(', ')}`);
+    assert.equal(result.missing.length, 0, `Missing <nav> anchor links: ${result.missing.join(', ')}`);
+    assert.equal(result.hasSobre, false, 'Expected #sobre link to be hidden while AboutSection is disabled');
   });
 
   // --- F2: HeroSection ---
@@ -150,23 +154,23 @@ export function registerTier1Tests(test) {
     assert.ok(result.hasNumbers, 'Hero curatorial index must display 01 through 05');
   });
 
-  // --- F3: AboutSection ---
-  test('T1-F3-01', { tier: 1, feature: 'F3', title: '#sobre section exists' }, async (ctx) => {
+  // --- F3: AboutSection (hidden by default until bio/portrait are provided) ---
+  test('T1-F3-01', { tier: 1, feature: 'F3', title: '#sobre section is hidden when ABOUT_SECTION_ENABLED is false' }, async (ctx) => {
     await ensureTier1Loaded(ctx);
     const exists = await ctx.cdp.callFunction(() => Boolean(document.getElementById('sobre')));
-    assert.ok(exists, 'Expected #sobre section in DOM');
+    assert.equal(exists, false, 'Expected #sobre section to be hidden from DOM');
   });
 
-  test('T1-F3-02', { tier: 1, feature: 'F3', title: '#sobre displays explicit [PENDENTE] biography notice' }, async (ctx) => {
+  test('T1-F3-02', { tier: 1, feature: 'F3', title: 'Page displays zero [PENDENTE] notices' }, async (ctx) => {
     await ensureTier1Loaded(ctx);
-    const text = await ctx.cdp.callFunction(() => document.getElementById('sobre')?.innerText || '');
-    assert.includes(text, '[PENDENTE', '#sobre explicit [PENDENTE] marker');
+    const text = await ctx.cdp.callFunction(() => document.body.innerText || '');
+    assert.notIncludes(text, '[PENDENTE', 'Expected no [PENDENTE] marker visible on page');
   });
 
-  test('T1-F3-03', { tier: 1, feature: 'F3', title: '#sobre contains zero Lorem ipsum or invented biography' }, async (ctx) => {
+  test('T1-F3-03', { tier: 1, feature: 'F3', title: 'Page contains zero Lorem ipsum or invented biography' }, async (ctx) => {
     await ensureTier1Loaded(ctx);
-    const text = await ctx.cdp.callFunction(() => document.getElementById('sobre')?.innerText || '');
-    assert.notMatch(text, /lorem|ipsum|dolor sit amet|5 anos de experi|50 projetos/i, '#sobre no invented bio');
+    const text = await ctx.cdp.callFunction(() => document.body.innerText || '');
+    assert.notMatch(text, /lorem|ipsum|dolor sit amet|5 anos de experi|50 projetos/i, 'No invented bio');
   });
 
   // --- F4: ColorPaletteSection ---
@@ -457,7 +461,7 @@ export function registerTier1Tests(test) {
     assert.equal(res.missing.length, 0, `Missing Alegria assets: ${res.missing.join(', ')}`);
   });
 
-  test('T1-F8-03', { tier: 1, feature: 'F8', title: '#acessorios Band 2 Bucket Hat preserved title & assets' }, async (ctx) => {
+  test('T1-F8-03', { tier: 1, feature: 'F8', title: '#acessorios Band 2 /// Bucket Hat title & assets' }, async (ctx) => {
     await ensureTier1Loaded(ctx);
     const res = await ctx.cdp.callFunction(() => {
       const sec = document.getElementById('acessorios');
@@ -466,10 +470,11 @@ export function registerTier1Tests(test) {
         const img = sec.querySelector(`img[src*="acessorios/${n}"]`);
         return !(img && img.complete && img.naturalWidth > 0);
       });
-      return { ok: true, text: sec.innerText || '', missing };
+      const headings = Array.from(sec.querySelectorAll('h3')).map((h) => h.innerText.replace(/\s+/g, ' ').trim());
+      return { ok: true, text: sec.innerText || '', missing, headings };
     });
     assert.ok(res.ok, '#acessorios missing');
-    assert.includes(res.text, 'Bucket Hat', 'Preserved Bucket Hat title');
+    assert.ok(res.headings.some((h) => h.includes('///') && h.includes('Bucket Hat')), '/// Bucket Hat heading');
     assert.includes(res.text, '100% Algodão', 'Bucket Hat composition');
     assert.includes(res.text, 'hospital oncológico', 'Bucket Hat description');
     assert.equal(res.missing.length, 0, `Missing Bucket Hat assets: ${res.missing.join(', ')}`);
@@ -493,7 +498,7 @@ export function registerTier1Tests(test) {
     assert.equal(res.missing.length, 0, `Missing Bolsa CIAO! assets: ${res.missing.join(', ')}`);
   });
 
-  test('T1-F8-05', { tier: 1, feature: 'F8', title: '#acessorios Band 4 Bolsa Autoral em Courino & assets' }, async (ctx) => {
+  test('T1-F8-05', { tier: 1, feature: 'F8', title: '#acessorios Band 4 /// Bolsa Autoral em Courino & assets' }, async (ctx) => {
     await ensureTier1Loaded(ctx);
     const res = await ctx.cdp.callFunction(() => {
       const sec = document.getElementById('acessorios');
@@ -502,10 +507,14 @@ export function registerTier1Tests(test) {
         const img = sec.querySelector(`img[src*="acessorios/${n}"]`);
         return !(img && img.complete && img.naturalWidth > 0);
       });
-      return { ok: true, text: sec.innerText || '', missing };
+      const headings = Array.from(sec.querySelectorAll('h3')).map((h) => h.innerText.replace(/\s+/g, ' ').trim());
+      return { ok: true, text: sec.innerText || '', missing, headings };
     });
     assert.ok(res.ok, '#acessorios missing');
-    assert.includes(res.text, 'Bolsa Autoral em Courino', 'Preserved Courino title');
+    assert.ok(
+      res.headings.some((h) => h.includes('///') && h.includes('Bolsa Autoral em Courino')),
+      '/// Bolsa Autoral em Courino heading'
+    );
     assert.includes(res.text, '100% Poliéster, PU', 'Courino composition');
     assert.includes(res.text, 'minimalista e funcional', 'Courino description');
     assert.equal(res.missing.length, 0, `Missing Courino assets: ${res.missing.join(', ')}`);
@@ -519,7 +528,7 @@ export function registerTier1Tests(test) {
   });
 
   // --- F9: ContactSection ---
-  test('T1-F9-01', { tier: 1, feature: 'F9', title: '#contato displays contatodimiotto@gmail.com' }, async (ctx) => {
+  test('T1-F9-01', { tier: 1, feature: 'F9', title: '#contato displays confirmed contatodimiott0@gmail.com' }, async (ctx) => {
     await ensureTier1Loaded(ctx);
     const res = await ctx.cdp.callFunction(() => {
       const sec = document.getElementById('contato');
@@ -527,19 +536,19 @@ export function registerTier1Tests(test) {
       return {
         ok: true,
         text: sec.innerText || '',
-        hasMailto: Boolean(sec.querySelector('a[href*="contatodimiotto@gmail.com"]')),
+        hasMailto: Boolean(sec.querySelector('a[href*="contatodimiott0@gmail.com"]')),
       };
     });
     assert.ok(res.ok, '#contato missing');
-    assert.includes(res.text, 'contatodimiotto@gmail.com', '#contato email text');
-    assert.ok(res.hasMailto, 'Expected mailto:contatodimiotto@gmail.com link in #contato');
+    assert.includes(res.text, 'contatodimiott0@gmail.com', '#contato email text');
+    assert.ok(res.hasMailto, 'Expected mailto:contatodimiott0@gmail.com link in #contato');
   });
 
-  test('T1-F9-02', { tier: 1, feature: 'F9', title: '#contato displays o vs 0 email verification notice' }, async (ctx) => {
+  test('T1-F9-02', { tier: 1, feature: 'F9', title: '#contato has no pending email verification notice' }, async (ctx) => {
     await ensureTier1Loaded(ctx);
     const text = await ctx.cdp.callFunction(() => document.getElementById('contato')?.innerText || '');
-    const hasNotice = /contatodimiott0|PENDENTE|letra\s*[“"']?o[”"']?.*0|0.*letra\s*[“"']?o[”"']?/i.test(text);
-    assert.ok(hasNotice, 'Expected explicit o vs 0 verification notice in #contato');
+    assert.notIncludes(text, '[PENDENTE', 'Expected no [PENDENTE] verification notice in #contato');
+    assert.notIncludes(text, 'contatodimiotto@gmail.com', 'Old unconfirmed spelling should not appear');
   });
 
   test('T1-F9-03', { tier: 1, feature: 'F9', title: '#contato displays Instagram @di_miotto link' }, async (ctx) => {
@@ -644,7 +653,6 @@ export function registerTier1Tests(test) {
     await ensureTier1Loaded(ctx);
     const expected = [
       { sel: '#hero', rgb: 'rgb(255, 255, 255)' },
-      { sel: '#sobre', rgb: 'rgb(250, 248, 245)' },
       { sel: '#cartela', rgb: 'rgb(16, 24, 32)' },
       { sel: '#colecao-oi27', rgb: 'rgb(255, 255, 255)' },
       { sel: '#fiore-destate', rgb: 'rgb(250, 248, 245)' },

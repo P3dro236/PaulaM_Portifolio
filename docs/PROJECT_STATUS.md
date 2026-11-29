@@ -62,3 +62,12 @@
   - Biografia e retrato opcional na seção `#sobre` (configuráveis em `src/data/identity.js`).
   - Confirmação da grafia do e-mail (`contatodimiotto@gmail.com` com letra `o` vs `contatodimiott0@gmail.com` com dígito `0` na camada de texto do PDF).
   - Confirmação opcional de títulos `///` para `Bucket Hat` e `Bolsa Autoral em Courino` (atualmente mantidos com os rótulos descritivos do PDF em `src/data/accessories.js`).
+
+
+## [2026-11-28 21:55] — Aplicação das Decisões Finais de Conteúdo
+- **O que foi feito:**
+  - **Seção `#sobre` (Biografia + Retrato) ocultada de forma reversível:** Adicionada a flag `ABOUT_SECTION_ENABLED = false` (`IDENTITY.showAboutSection`) em `src/data/identity.js`, condicionando `<AboutSection />` em `src/App.jsx` e a entrada `{ label: 'Sobre', href: '#sobre' }` em `IDENTITY.navLinks`, com `portrait.showFrame: false`.
+  - **Documentação de remontagem:** Criado `docs/ABOUT_SECTION_GUIDE.md` (e instruções inline em `src/data/identity.js`) explicando passo a passo como reativar `#sobre`, preencher a biografia e adicionar ou desativar o retrato.
+  - **E-mail oficial confirmado:** Atualizado `IDENTITY.email` para `contatodimiott0@gmail.com` (com dígito `0`) e removido o aviso `[PENDENTE DE CONFIRMAÇÃO]` (`emailVerificationNotice: null` + renderização condicional em `src/sections/ContactSection.jsx`).
+  - **Padronização `///` nos acessórios:** Adicionado `prefix: '///'` e limpo `pendingTitleNote: null` em `Bucket Hat` e `Bolsa Autoral em Courino` em `src/data/accessories.js`, alinhando todos os 4 itens ao mesmo padrão.
+  - **Testes & Code Review:** Atualizados os specs E2E (`tier1`–`tier4`) para refletir as decisões finais; **138/138 testes E2E aprovados**, `npm run lint` (0 erros) e `npm run build` OK; Code Review independente **APROVADO**.

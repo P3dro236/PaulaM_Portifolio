@@ -64,7 +64,7 @@ async function openMobileDrawer(cdp) {
     () => {
       const nav = document.querySelector('nav');
       const scope = nav || document;
-      const links = Array.from(scope.querySelectorAll('a[href="#sobre"], a[href="#contato"]'));
+      const links = Array.from(scope.querySelectorAll('a[href="#cartela"], a[href="#contato"]'));
       return links.some((a) => {
         const r = a.getBoundingClientRect();
         const st = getComputedStyle(a);
@@ -139,8 +139,13 @@ async function openLookbookPhoto(cdp, itemNumber) {
 
 export function registerTier2Tests(test) {
   // --- F1: TopNav & Mobile Drawer (11 checks) ---
+  test('T2-F1-01', { tier: 2, feature: 'F1', title: 'TopNav omits #sobre link while AboutSection is disabled' }, async (ctx) => {
+    await ensureDesktop(ctx);
+    const hasSobre = await ctx.cdp.callFunction(() => Boolean(document.querySelector('nav a[href="#sobre"]')));
+    assert.equal(hasSobre, false, 'Expected #sobre link to be omitted from TopNav');
+  });
+
   const navTargets = [
-    ['T2-F1-01', 'Sobre', '#sobre', 'sobre'],
     ['T2-F1-02', 'Cartela', '#cartela', 'cartela'],
     ['T2-F1-03', 'O-I 27', '#colecao-oi27', 'colecao-oi27'],
     ['T2-F1-04', 'Fiore', '#fiore-destate', 'fiore-destate'],
@@ -173,11 +178,11 @@ export function registerTier2Tests(test) {
     await ctx.cdp.waitFor(() => window.scrollY < 50, { timeoutMs: 3000, message: 'Did not scroll back to top after clicking PM' });
   });
 
-  test('T2-F1-09', { tier: 2, feature: 'F1', title: 'Mobile 375x812: opening mobile drawer exposes 7 section links' }, async (ctx) => {
+  test('T2-F1-09', { tier: 2, feature: 'F1', title: 'Mobile 375x812: opening mobile drawer exposes 6 active section links' }, async (ctx) => {
     ctx.state.lastMode = 'tier2-mobile';
     await openMobileDrawer(ctx.cdp);
     const count = await ctx.cdp.callFunction(() => {
-      const hrefs = ['#sobre', '#cartela', '#colecao-oi27', '#fiore-destate', '#raizes-vivas', '#acessorios', '#contato'];
+      const hrefs = ['#cartela', '#colecao-oi27', '#fiore-destate', '#raizes-vivas', '#acessorios', '#contato'];
       return hrefs.filter((h) => {
         const els = Array.from(document.querySelectorAll(`nav a[href="${h}"], [role="dialog"] a[href="${h}"]`));
         return els.some((el) => {
@@ -186,7 +191,7 @@ export function registerTier2Tests(test) {
         });
       }).length;
     });
-    assert.equal(count, 7, 'Expected all 7 section links visible inside mobile drawer');
+    assert.equal(count, 6, 'Expected all 6 active section links visible inside mobile drawer');
   });
 
   test('T2-F1-10', { tier: 2, feature: 'F1', title: 'Mobile 375x812: Escape closes mobile drawer' }, async (ctx) => {
@@ -777,7 +782,7 @@ export function registerTier2Tests(test) {
     assert.equal(errors.length, 0, `Lookbook lightbox image issues: ${errors.join('; ')}`);
   });
 
-  test('T2-F10-12', { tier: 2, feature: 'F10', title: 'Computed contrast sanity across all 8 sections' }, async (ctx) => {
+  test('T2-F10-12', { tier: 2, feature: 'F10', title: 'Computed contrast sanity across all 7 active sections' }, async (ctx) => {
     await ensureDesktop(ctx);
     const failures = await ctx.cdp.callFunction(() => {
       const parseRgb = (str) => (str.match(/\d+/g) || [0, 0, 0]).slice(0, 3).map(Number);
@@ -788,7 +793,7 @@ export function registerTier2Tests(test) {
         });
         return 0.2126 * conv[0] + 0.7152 * conv[1] + 0.0722 * conv[2];
       };
-      const ids = ['hero', 'sobre', 'cartela', 'colecao-oi27', 'fiore-destate', 'raizes-vivas', 'acessorios', 'contato'];
+      const ids = ['hero', 'cartela', 'colecao-oi27', 'fiore-destate', 'raizes-vivas', 'acessorios', 'contato'];
       const bad = [];
       for (const id of ids) {
         const el = document.getElementById(id);
@@ -819,11 +824,11 @@ export function registerTier2Tests(test) {
     assert.equal(missingAlt.length, 0, `Images missing non-empty alt: ${missingAlt.join(', ')}`);
   });
 
-  test('T2-F10-14', { tier: 2, feature: 'F10', title: 'Mobile landscape 667x375: all 8 sections reveal to opacity 1' }, async (ctx) => {
+  test('T2-F10-14', { tier: 2, feature: 'F10', title: 'Mobile landscape 667x375: all 7 active sections reveal to opacity 1' }, async (ctx) => {
     ctx.state.lastMode = 'tier2-landscape';
     await ensureFreshPage(ctx.cdp, ctx.targetUrl, { width: 667, height: 375, scrollAll: true });
     const stuck = await ctx.cdp.callFunction(() => {
-      const ids = ['hero', 'sobre', 'cartela', 'colecao-oi27', 'fiore-destate', 'raizes-vivas', 'acessorios', 'contato'];
+      const ids = ['hero', 'cartela', 'colecao-oi27', 'fiore-destate', 'raizes-vivas', 'acessorios', 'contato'];
       return ids.filter((id) => {
         const el = document.getElementById(id);
         return !el || Number.parseFloat(getComputedStyle(el).opacity) < 0.99;

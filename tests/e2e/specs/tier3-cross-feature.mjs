@@ -200,15 +200,15 @@ export function registerTier3Tests(test) {
     await ctx.cdp.waitFor(() => /copiad|copied/i.test(document.getElementById('contato')?.innerText || ''), { timeoutMs: 2500 });
   });
 
-  test('T3-08', { tier: 3, feature: 'F3+F9', title: '#sobre [PENDENTE] and #contato o vs 0 notice remain consistent' }, async (ctx) => {
+  test('T3-08', { tier: 3, feature: 'F3+F9', title: '#sobre stays hidden and #contato shows confirmed contatodimiott0@gmail.com without pending notice' }, async (ctx) => {
     await ensureFreshPage(ctx.cdp, ctx.targetUrl, { width: 1440, height: 900, scrollAll: false });
     const data = await ctx.cdp.callFunction(() => ({
-      sobre: document.getElementById('sobre')?.innerText || '',
+      hasSobre: Boolean(document.getElementById('sobre')),
       contato: document.getElementById('contato')?.innerText || '',
     }));
-    assert.includes(data.sobre, '[PENDENTE');
-    assert.notMatch(data.sobre, /lorem|ipsum/i);
-    assert.match(data.contato, /contatodimiott0|PENDENTE|letra\s*[“"']?o[”"']?.*0|0.*letra\s*[“"']?o[”"']?/i);
+    assert.equal(data.hasSobre, false);
+    assert.includes(data.contato, 'contatodimiott0@gmail.com');
+    assert.notIncludes(data.contato, '[PENDENTE');
   });
 
   test('T3-09', { tier: 3, feature: 'F9+F10', title: '#contato has only email/@di_miotto/city while <footer> owns exclusive P3dro236' }, async (ctx) => {

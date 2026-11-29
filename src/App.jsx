@@ -3,6 +3,7 @@ import EditorialLightbox from './components/EditorialLightbox.jsx';
 import Footer from './components/Footer.jsx';
 import LookDetailModal from './components/LookDetailModal.jsx';
 import TopNav from './components/TopNav.jsx';
+import { IDENTITY } from './data/identity.js';
 import AboutSection from './sections/AboutSection.jsx';
 import AccessoriesSection from './sections/AccessoriesSection.jsx';
 import CapsuleOI27Section from './sections/CapsuleOI27Section.jsx';
@@ -71,7 +72,7 @@ export default function App() {
 
       <main className="flex-1">
         <HeroSection />
-        <AboutSection />
+        {IDENTITY.showAboutSection && <AboutSection />}
         <ColorPaletteSection />
         <CapsuleOI27Section onOpenLook={handleOpenLook} />
         <FioreEstateSection

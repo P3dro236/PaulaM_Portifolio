@@ -35,19 +35,19 @@ export function registerTier4Tests(test) {
 
     await ctx.cdp.scrollFullPage();
     const audit = await ctx.cdp.callFunction(() => {
-      const ids = ['hero', 'sobre', 'cartela', 'colecao-oi27', 'fiore-destate', 'raizes-vivas', 'acessorios', 'contato'];
+      const ids = ['hero', 'cartela', 'colecao-oi27', 'fiore-destate', 'raizes-vivas', 'acessorios', 'contato'];
       const stuck = ids.filter((id) => Number.parseFloat(getComputedStyle(document.getElementById(id)).opacity) < 0.99);
       const brokenImgs = Array.from(document.images).filter((i) => !i.complete || i.naturalWidth === 0).length;
       const overflow = document.documentElement.scrollWidth > 1440;
-      const sobre = document.getElementById('sobre')?.innerText || '';
+      const hasSobre = Boolean(document.getElementById('sobre'));
       const footer = document.querySelector('footer')?.innerText || '';
-      return { stuck, brokenImgs, overflow, sobre, footer };
+      return { stuck, brokenImgs, overflow, hasSobre, footer };
     });
 
     assert.equal(audit.stuck.length, 0, `Sections stuck invisible: ${audit.stuck.join(', ')}`);
     assert.equal(audit.brokenImgs, 0, 'All images must load cleanly');
     assert.ok(!audit.overflow, 'Zero horizontal overflow at 1440px');
-    assert.includes(audit.sobre, '[PENDENTE');
+    assert.equal(audit.hasSobre, false, '#sobre remains hidden while disabled');
     assert.includes(audit.footer, 'PAULA M.MIOTTO');
 
     const tel = ctx.cdp.getTelemetry();
