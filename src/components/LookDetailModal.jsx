@@ -52,20 +52,20 @@ export default function LookDetailModal({
       <div
         ref={panelRef}
         data-dialog-panel
-        className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-paper text-ink-primary border border-[var(--hairline)]"
+        className="relative w-full max-w-5xl max-h-[92dvh] sm:max-h-[92vh] overflow-y-auto bg-paper text-ink-primary border border-[var(--hairline)]"
       >
         {/* Top bar */}
-        <div className="sticky top-0 z-10 bg-paper/95 backdrop-blur-xs border-b border-[var(--hairline)] px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
-          <div className="min-w-0">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-ink-muted tabular-nums">
+        <div className="sticky top-0 z-10 bg-paper/95 backdrop-blur-xs border-b border-[var(--hairline)] px-4 sm:px-8 py-3.5 sm:py-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4">
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.22em] text-ink-muted tabular-nums leading-snug">
               {collectionTitle} · {seasonLabel} · Look {look.number}
             </p>
-            <h3 id="look-modal-title" className="font-serif text-2xl sm:text-3xl text-ink-deep leading-tight truncate">
+            <h3 id="look-modal-title" className="font-serif text-xl sm:text-3xl text-ink-deep leading-snug sm:truncate">
               {look.number} — {look.title}
             </h3>
           </div>
 
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={handlePrev}
@@ -101,45 +101,45 @@ export default function LookDetailModal({
         </div>
 
         {/* Body */}
-        <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Croqui + Técnico / Miniatura */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <figure className="border border-[var(--hairline)] bg-warm/60 p-4 flex flex-col items-center">
-              <div className="h-[320px] sm:h-[380px] w-full flex items-center justify-center">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+            <figure className="border border-[var(--hairline)] bg-warm/60 p-3.5 sm:p-4 flex flex-col items-center">
+              <div className="h-[260px] sm:h-[380px] w-full flex items-center justify-center">
                 <img
                   src={look.croquiSrc}
                   alt={look.croquiAlt}
                   className="max-h-full max-w-full object-contain"
                 />
               </div>
-              <figcaption className="mt-3 pt-2.5 w-full border-t border-[var(--hairline)] text-[11px] uppercase tracking-[0.2em] text-ink-muted">
+              <figcaption className="mt-3 pt-2.5 w-full border-t border-[var(--hairline)] text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] text-ink-muted">
                 Croqui Ilustrado · {look.number}
               </figcaption>
             </figure>
 
             {look.tecnicoSrc ? (
-              <figure className="border border-[var(--hairline)] bg-paper p-4 flex flex-col items-center">
-                <div className="h-[320px] sm:h-[380px] w-full flex items-center justify-center">
+              <figure className="border border-[var(--hairline)] bg-paper p-3.5 sm:p-4 flex flex-col items-center">
+                <div className="h-[260px] sm:h-[380px] w-full flex items-center justify-center">
                   <img
                     src={look.tecnicoSrc}
                     alt={look.tecnicoAlt}
                     className="max-h-full max-w-full object-contain"
                   />
                 </div>
-                <figcaption className="mt-3 pt-2.5 w-full border-t border-[var(--hairline)] text-[11px] uppercase tracking-[0.2em] text-ink-muted">
+                <figcaption className="mt-3 pt-2.5 w-full border-t border-[var(--hairline)] text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] text-ink-muted">
                   Desenho Técnico · Frente
                 </figcaption>
               </figure>
             ) : look.miniaturaSrc ? (
-              <figure className="border border-[var(--hairline)] bg-warm/40 p-4 flex flex-col items-center">
-                <div className="h-[320px] sm:h-[380px] w-full flex items-center justify-center">
+              <figure className="border border-[var(--hairline)] bg-warm/40 p-3.5 sm:p-4 flex flex-col items-center">
+                <div className="h-[260px] sm:h-[380px] w-full flex items-center justify-center">
                   <img
                     src={look.miniaturaSrc}
                     alt={look.miniaturaAlt}
                     className="max-h-full max-w-full object-contain"
                   />
                 </div>
-                <figcaption className="mt-3 pt-2.5 w-full border-t border-[var(--hairline)] text-[11px] uppercase tracking-[0.2em] text-ink-muted">
+                <figcaption className="mt-3 pt-2.5 w-full border-t border-[var(--hairline)] text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] text-ink-muted">
                   Miniatura Confeccionada
                 </figcaption>
               </figure>
@@ -149,27 +149,27 @@ export default function LookDetailModal({
           {/* Ficha Editorial & Amostras */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-ink-muted mb-2.5">
+              <p className="text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] text-ink-muted mb-2.5">
                 Descrição Editorial
               </p>
-              <p className="text-sm sm:text-base leading-relaxed text-ink-primary font-light">
+              <p className="text-[15px] sm:text-base leading-[1.7] text-ink-primary font-normal">
                 {look.description}
               </p>
               {look.miniaturaNote && (
-                <p className="mt-3 text-xs text-ink-muted border-l-2 border-accent-biking pl-3">
+                <p className="mt-3 text-xs leading-relaxed text-ink-muted border-l-2 border-accent-biking pl-3">
                   {look.miniaturaNote}
                 </p>
               )}
             </div>
 
             <div className="border-t border-[var(--hairline)] pt-5">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-ink-muted mb-3">
+              <p className="text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] text-ink-muted mb-3">
                 Composição Têxtil &amp; Materiais
               </p>
-              <ul className="space-y-1.5 text-sm tabular-nums text-ink-deep">
+              <ul className="space-y-1.5 text-sm sm:text-[15px] tabular-nums text-ink-deep">
                 {look.composition.map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
-                    <span className="w-1.5 h-px bg-accent-biking inline-block" aria-hidden="true" />
+                    <span className="w-1.5 h-px bg-accent-biking inline-block shrink-0" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -177,7 +177,7 @@ export default function LookDetailModal({
             </div>
 
             <div className="border-t border-[var(--hairline)] pt-5">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-ink-muted mb-3">
+              <p className="text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] text-ink-muted mb-3">
                 Amostras de Tecidos
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -190,7 +190,7 @@ export default function LookDetailModal({
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <figcaption className="p-2 text-[10px] leading-snug text-ink-muted tabular-nums">
+                    <figcaption className="p-2 text-xs leading-snug text-ink-muted tabular-nums">
                       {sw.label}
                     </figcaption>
                   </figure>

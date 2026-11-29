@@ -11,9 +11,9 @@ export default function AccessoriesSection({ onOpenLightbox }) {
       ref={ref}
       data-revealed={revealed}
       aria-label="Acessórios de Moda / 25–26"
-      className="reveal-band bg-paper text-ink-primary border-b border-[var(--hairline)] py-20 md:py-32"
+      className="reveal-band bg-paper text-ink-primary border-b border-[var(--hairline)] py-14 sm:py-20 md:py-32"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
         <SectionHeader
           index={ACCESSORIES.index}
           seasonLabel={ACCESSORIES.season}
@@ -21,7 +21,7 @@ export default function AccessoriesSection({ onOpenLightbox }) {
           subtitle={ACCESSORIES.subtitle}
         />
 
-        <div className="mt-14 divide-y divide-[var(--hairline)]">
+        <div className="mt-10 sm:mt-14 divide-y divide-[var(--hairline)]">
           {ACCESSORIES.items.map((item, idx) => {
             const isEven = idx % 2 === 1;
             const galleryItems = [
@@ -43,11 +43,11 @@ export default function AccessoriesSection({ onOpenLightbox }) {
             return (
               <article
                 key={item.id}
-                className="py-12 md:py-16 first:pt-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
+                className="py-10 sm:py-12 md:py-16 first:pt-2 sm:first:pt-4 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-10 items-start"
               >
                 {/* Textual Specification */}
-                <div className={`lg:col-span-5 space-y-6 ${isEven ? 'lg:order-2' : ''}`}>
-                  <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-ink-muted tabular-nums">
+                <div className={`lg:col-span-5 space-y-5 sm:space-y-6 ${isEven ? 'lg:order-2' : ''}`}>
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] text-ink-muted tabular-nums">
                     <span>{item.yearLabel}</span>
                     <span aria-hidden="true">·</span>
                     <span>{item.category}</span>
@@ -64,16 +64,16 @@ export default function AccessoriesSection({ onOpenLightbox }) {
                     <span>{item.title}</span>
                   </h3>
 
-                  <p className="text-sm sm:text-base leading-relaxed font-light text-ink-primary">
+                  <p className="text-[15px] sm:text-base leading-[1.7] font-normal text-ink-primary">
                     {item.description}
                   </p>
 
                   <div className="border-t border-[var(--hairline)] pt-5 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.22em] text-ink-muted mb-1">
+                      <p className="text-[11px] uppercase tracking-[0.18em] text-ink-muted mb-1">
                         Composição
                       </p>
-                      <p className="text-sm font-medium tabular-nums text-ink-deep">
+                      <p className="text-sm sm:text-base font-medium tabular-nums text-ink-deep">
                         {item.composition}
                       </p>
                     </div>
@@ -138,7 +138,7 @@ export default function AccessoriesSection({ onOpenLightbox }) {
                                 }
                               />
                             </span>
-                            <span className="px-3 py-2 border-t border-[var(--hairline)] flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-ink-muted group-hover:text-accent-biking transition-colors duration-200">
+                            <span className="px-3 py-2.5 border-t border-[var(--hairline)] flex items-center justify-between text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-ink-muted group-hover:text-accent-biking transition-colors duration-200">
                               <span>Estudo de Produto</span>
                               <span aria-hidden="true">+</span>
                             </span>
@@ -172,13 +172,13 @@ export default function AccessoriesSection({ onOpenLightbox }) {
                             className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                           />
                         </span>
-                        <span className="px-3 py-2 border-t border-[var(--hairline)] flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-ink-muted group-hover:text-accent-biking transition-colors duration-200">
-                          <span>
+                        <span className="px-3 py-2.5 border-t border-[var(--hairline)] flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-ink-muted group-hover:text-accent-biking transition-colors duration-200">
+                          <span className="leading-snug">
                             {item.editorialImage.privacyProtected
                               ? 'Registro na creche · Identidade preservada'
                               : 'Registro Editorial'}
                           </span>
-                          <span aria-hidden="true">+</span>
+                          <span aria-hidden="true" className="shrink-0">+</span>
                         </span>
                       </button>
                     </figure>

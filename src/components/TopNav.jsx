@@ -43,7 +43,7 @@ export default function TopNav() {
     <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur-xs border-b border-[var(--hairline)]">
       <nav
         aria-label="Navegação principal"
-        className="relative max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16"
+        className="relative max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16"
       >
         <div className="h-14 flex items-center justify-between gap-6">
           <a
@@ -98,7 +98,7 @@ export default function TopNav() {
         {mobileOpen && (
           <div
             id="mobile-nav-drawer"
-            className="md:hidden absolute inset-x-0 top-full border-y border-[var(--hairline)] px-5 py-4 pb-6 bg-paper z-50"
+            className="md:hidden absolute inset-x-0 top-full border-y border-[var(--hairline)] px-4 sm:px-6 py-3 pb-5 bg-paper z-50"
           >
             <ul className="flex flex-col divide-y divide-[var(--hairline)]">
               {IDENTITY.navLinks.map((link, index) => (
@@ -106,10 +106,10 @@ export default function TopNav() {
                   <a
                     href={link.href}
                     onClick={(event) => handleMobileLinkClick(event, link.href)}
-                    className="flex items-center justify-between min-h-[44px] py-2.5 text-xs uppercase tracking-[0.22em] text-ink-primary hover:text-accent-biking transition-colors duration-200"
+                    className="flex items-center justify-between min-h-[48px] py-3 text-xs uppercase tracking-[0.2em] text-ink-primary hover:text-accent-biking transition-colors duration-200"
                   >
                     <span>{link.label}</span>
-                    <span className="tabular-nums text-[11px] text-ink-muted">
+                    <span className="tabular-nums text-xs text-ink-muted">
                       /{String(index + 1).padStart(2, '0')}
                     </span>
                   </a>

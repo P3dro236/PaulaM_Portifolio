@@ -52,10 +52,10 @@ export default function EditorialLightbox({
       {/* Header */}
       <div
         data-dialog-panel
-        className="w-full max-w-6xl mx-auto flex items-center justify-between gap-4 border-b border-[var(--hairline-on-dark)] pb-3"
+        className="w-full max-w-6xl mx-auto flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4 border-b border-[var(--hairline-on-dark)] pb-3"
       >
-        <div className="min-w-0">
-          <p id="lightbox-title" className="text-[11px] uppercase tracking-[0.22em] text-ink-on-dark/75 truncate">
+        <div className="min-w-0 flex-1">
+          <p id="lightbox-title" className="text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.22em] leading-snug text-ink-on-dark/75 sm:truncate">
             {title}
           </p>
           <p className="text-xs uppercase tracking-[0.2em] tabular-nums text-ink-on-dark mt-0.5">
@@ -109,20 +109,20 @@ export default function EditorialLightbox({
             onClose();
           }
         }}
-        className="flex-1 min-h-0 flex items-center justify-center py-4 sm:py-6"
+        className="flex-1 min-h-0 flex items-center justify-center py-3 sm:py-6"
       >
         <img
           src={current.src}
           alt={current.alt}
-          className="max-h-[76vh] max-w-full w-auto h-auto object-contain"
+          className="max-h-[70dvh] sm:max-h-[76vh] max-w-full w-auto h-auto object-contain"
         />
       </div>
 
       {/* Footer caption */}
-      <div className="w-full max-w-6xl mx-auto border-t border-[var(--hairline-on-dark)] pt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-on-dark/80">
-        <span>{current.caption || current.alt}</span>
+      <div className="w-full max-w-6xl mx-auto border-t border-[var(--hairline-on-dark)] pt-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-ink-on-dark/85">
+        <span className="leading-snug">{current.caption || current.alt}</span>
         {items.length > 1 && (
-          <span className="text-[11px] uppercase tracking-[0.2em] text-ink-on-dark/60">
+          <span className="hidden sm:inline text-[11px] uppercase tracking-[0.2em] text-ink-on-dark/65">
             Use ← / → ou Esc
           </span>
         )}

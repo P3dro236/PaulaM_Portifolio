@@ -16,9 +16,9 @@ export default function ColorPaletteSection() {
       ref={ref}
       data-revealed={revealed}
       aria-label="Cartela de Cores I/26 — Clarice Lispector"
-      className="reveal-band bg-obsidian text-ink-on-dark py-20 md:py-32"
+      className="reveal-band bg-obsidian text-ink-on-dark py-14 sm:py-20 md:py-32"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
         <SectionHeader
           index={CARTELA_I26.index}
           seasonLabel={CARTELA_I26.season}
@@ -27,14 +27,14 @@ export default function ColorPaletteSection() {
           dark
         />
 
-        <div className="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+        <div className="mt-9 sm:mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-start">
           {/* Left 5 columns: Synthesis, Active Color Reading & Literary Reader */}
-          <div className="lg:col-span-5 space-y-8">
+          <div className="lg:col-span-5 space-y-7 sm:space-y-8">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-ink-on-dark/65 mb-3">
+              <p className="text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] text-ink-on-dark/70 mb-3">
                 Síntese do Projeto · {CARTELA_I26.poem.author}
               </p>
-              <p className="text-sm sm:text-base leading-relaxed font-light text-ink-on-dark/90">
+              <p className="text-[15px] sm:text-base leading-[1.7] font-normal text-ink-on-dark/92">
                 {CARTELA_I26.synthesis}
               </p>
             </div>
@@ -42,7 +42,7 @@ export default function ColorPaletteSection() {
             {/* Active Swatch Readout */}
             <div
               aria-live="polite"
-              className="border border-[var(--hairline-on-dark)] p-5 sm:p-6 bg-white/4"
+              className="border border-[var(--hairline-on-dark)] p-4 sm:p-6 bg-white/4"
             >
               <div className="flex items-start gap-4">
                 <span
@@ -51,13 +51,13 @@ export default function ColorPaletteSection() {
                   aria-hidden="true"
                 />
                 <div className="min-w-0">
-                  <p className="text-[11px] uppercase tracking-[0.22em] tabular-nums text-ink-on-dark/65">
+                  <p className="text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] tabular-nums text-ink-on-dark/70">
                     Cor Selecionada · {activeSwatch.number}/09
                   </p>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-ink-on-dark leading-tight mt-0.5">
+                  <h3 className="font-serif text-2xl sm:text-3xl text-ink-on-dark leading-tight mt-0.5 break-words">
                     {activeSwatch.name}
                   </h3>
-                  <p className="text-xs uppercase tracking-[0.18em] tabular-nums text-ink-on-dark/75 mt-1">
+                  <p className="text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] tabular-nums text-ink-on-dark/80 mt-1">
                     {activeSwatch.code.toUpperCase() === activeSwatch.hex.toUpperCase()
                       ? activeSwatch.code
                       : `${activeSwatch.code} · ${activeSwatch.hex}`}
@@ -65,10 +65,10 @@ export default function ColorPaletteSection() {
                 </div>
               </div>
 
-              <p className="mt-4 pt-4 border-t border-[var(--hairline-on-dark)] text-sm leading-relaxed text-ink-on-dark/90">
+              <p className="mt-4 pt-4 border-t border-[var(--hairline-on-dark)] text-[15px] sm:text-sm leading-relaxed text-ink-on-dark/92">
                 {activeSwatch.note}
               </p>
-              <blockquote className="mt-3 font-serif italic text-base leading-relaxed text-ink-on-dark/80">
+              <blockquote className="mt-3 font-serif italic text-[17px] sm:text-base leading-relaxed text-ink-on-dark/85">
                 “{activeSwatch.excerpt}”
               </blockquote>
             </div>
@@ -82,23 +82,23 @@ export default function ColorPaletteSection() {
                   onClick={() => setPoemOpen((prev) => !prev)}
                   aria-expanded={poemOpen}
                   aria-controls="clarice-poem-panel"
-                  className="w-full py-4 min-h-[44px] flex items-center justify-between gap-4 text-left hover:text-white transition-colors duration-200 cursor-pointer"
+                  className="w-full py-4 min-h-[48px] flex items-center justify-between gap-4 text-left hover:text-white transition-colors duration-200 cursor-pointer"
                 >
-                  <div>
-                    <span className="block text-[11px] uppercase tracking-[0.22em] text-ink-on-dark/65">
+                  <div className="min-w-0">
+                    <span className="block text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] text-ink-on-dark/70">
                       Poema · {CARTELA_I26.poem.author}
                     </span>
-                    <span className="font-serif italic text-xl text-ink-on-dark">
+                    <span className="font-serif italic text-xl text-ink-on-dark leading-snug">
                       “{CARTELA_I26.poem.title}”
                     </span>
                   </div>
-                  <span className="text-[11px] uppercase tracking-[0.2em] text-ink-on-dark/75 shrink-0">
+                  <span className="text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] text-ink-on-dark/80 shrink-0">
                     {poemOpen ? 'Recolher −' : 'Ler poema +'}
                   </span>
                 </button>
 
                 {poemOpen && (
-                  <div id="clarice-poem-panel" className="pb-6 pr-2 space-y-2.5 font-serif italic text-base sm:text-lg leading-relaxed text-ink-on-dark/90">
+                  <div id="clarice-poem-panel" className="pb-6 pr-1 space-y-2.5 font-serif italic text-[17px] sm:text-lg leading-relaxed text-ink-on-dark/92">
                     {CARTELA_I26.poem.lines.map((line, idx) => (
                       <p key={idx}>{line}</p>
                     ))}
@@ -113,17 +113,17 @@ export default function ColorPaletteSection() {
                   onClick={() => setJustificationOpen((prev) => !prev)}
                   aria-expanded={justificationOpen}
                   aria-controls="clarice-justification-panel"
-                  className="w-full py-4 min-h-[44px] flex items-center justify-between gap-4 text-left hover:text-white transition-colors duration-200 cursor-pointer"
+                  className="w-full py-4 min-h-[48px] flex items-center justify-between gap-4 text-left hover:text-white transition-colors duration-200 cursor-pointer"
                 >
-                  <div>
-                    <span className="block text-[11px] uppercase tracking-[0.22em] text-ink-on-dark/65">
+                  <div className="min-w-0">
+                    <span className="block text-[11px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] text-ink-on-dark/70">
                       Conceito Cromático · p. 4
                     </span>
-                    <span className="font-serif text-xl text-ink-on-dark">
+                    <span className="font-serif text-xl text-ink-on-dark leading-snug">
                       {CARTELA_I26.justification.heading}
                     </span>
                   </div>
-                  <span className="text-[11px] uppercase tracking-[0.2em] text-ink-on-dark/75 shrink-0">
+                  <span className="text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] text-ink-on-dark/80 shrink-0">
                     {justificationOpen ? 'Recolher −' : 'Ler justificativa +'}
                   </span>
                 </button>
@@ -131,7 +131,7 @@ export default function ColorPaletteSection() {
                 {justificationOpen && (
                   <div
                     id="clarice-justification-panel"
-                    className="pb-6 space-y-3.5 text-sm leading-relaxed font-light text-ink-on-dark/85"
+                    className="pb-6 space-y-3.5 text-[15px] sm:text-sm leading-[1.7] font-normal text-ink-on-dark/90"
                   >
                     {CARTELA_I26.justification.paragraphs.map((paragraph, idx) => (
                       <p key={idx}>{paragraph}</p>
@@ -143,13 +143,13 @@ export default function ColorPaletteSection() {
           </div>
 
           {/* Right 7 columns: Interactive 9-Pantone Grid + Clarice Moodboard */}
-          <div className="lg:col-span-7 space-y-10">
+          <div className="lg:col-span-7 space-y-8 sm:space-y-10">
             <div>
               <div className="flex items-baseline justify-between gap-4 mb-4">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-ink-on-dark/70">
+                <p className="text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] text-ink-on-dark/75">
                   9 Tonalidades Pantone · Selecione uma cor
                 </p>
-                <span className="text-[11px] uppercase tracking-[0.18em] tabular-nums text-ink-on-dark/60">
+                <span className="text-xs uppercase tracking-[0.16em] tabular-nums text-ink-on-dark/65 shrink-0">
                   I/26
                 </span>
               </div>

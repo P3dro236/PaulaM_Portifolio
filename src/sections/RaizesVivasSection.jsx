@@ -34,9 +34,9 @@ export default function RaizesVivasSection({ onOpenLightbox }) {
       ref={ref}
       data-revealed={revealed}
       aria-label="Look Conceitual / 26 — Raízes Vivas"
-      className="reveal-band bg-earth text-ink-on-dark py-20 md:py-32"
+      className="reveal-band bg-earth text-ink-on-dark py-14 sm:py-20 md:py-32"
     >
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
         <SectionHeader
           index={RAIZES_VIVAS.index}
           seasonLabel={RAIZES_VIVAS.season}
@@ -47,10 +47,10 @@ export default function RaizesVivasSection({ onOpenLightbox }) {
         />
 
         {/* Concept + Swatches + Croqui × Mannequin Duel */}
-        <div className="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
+        <div className="mt-9 sm:mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 items-start">
           {/* Concept & Technical Metadata */}
-          <div className="lg:col-span-4 space-y-8">
-            <div className="space-y-4 text-sm sm:text-base leading-relaxed font-light text-ink-on-dark/90">
+          <div className="lg:col-span-4 space-y-7 sm:space-y-8">
+            <div className="space-y-4 text-[15px] sm:text-base leading-[1.7] font-normal text-ink-on-dark/92">
               <p className="font-serif italic text-xl text-ink-on-dark">
                 Look Conceitual · {RAIZES_VIVAS.season}
               </p>
@@ -60,14 +60,14 @@ export default function RaizesVivasSection({ onOpenLightbox }) {
             </div>
 
             <div className="border-t border-[var(--hairline-on-dark)] pt-6">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-ink-on-dark/65 mb-4">
+              <p className="text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] text-ink-on-dark/70 mb-4">
                 Paleta Terrosa · 4 Tons
               </p>
               <SwatchBar swatches={RAIZES_VIVAS.swatches} dark showLabels />
             </div>
 
             <div className="border-t border-[var(--hairline-on-dark)] pt-6">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-ink-on-dark/65 mb-2">
+              <p className="text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] text-ink-on-dark/70 mb-2">
                 Ficha do Look /01 · Composição Têxtil
               </p>
               <p className="font-serif text-2xl text-ink-on-dark tabular-nums">
@@ -77,7 +77,7 @@ export default function RaizesVivasSection({ onOpenLightbox }) {
           </div>
 
           {/* Visual Duel: Croqui Ilustrado × Peça Real no Manequim */}
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch">
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 items-stretch">
             <figure className="flex flex-col border border-[var(--hairline-on-dark)]">
               <button
                 type="button"
@@ -91,17 +91,17 @@ export default function RaizesVivasSection({ onOpenLightbox }) {
                 aria-label="Ampliar Croqui Ilustrado do Kaftan Raízes Vivas"
                 className="group flex-1 flex flex-col text-left cursor-pointer"
               >
-                <span className="flex-1 w-full bg-warm p-6 flex items-center justify-center min-h-[380px] sm:min-h-[460px]">
+                <span className="flex-1 w-full bg-warm p-5 sm:p-6 flex items-center justify-center min-h-[320px] sm:min-h-[460px]">
                   <img
                     src={RAIZES_VIVAS.croqui.src}
                     alt={RAIZES_VIVAS.croqui.alt}
                     loading="lazy"
                     decoding="async"
-                    className="max-h-[430px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="max-h-[340px] sm:max-h-[430px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </span>
               </button>
-              <figcaption className="px-4 py-3 border-t border-[var(--hairline-on-dark)] flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-ink-on-dark/80">
+              <figcaption className="px-4 py-3 border-t border-[var(--hairline-on-dark)] flex items-center justify-between text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-ink-on-dark/85">
                 <span>{RAIZES_VIVAS.croqui.label}</span>
                 <span aria-hidden="true">Zoom +</span>
               </figcaption>
@@ -130,7 +130,7 @@ export default function RaizesVivasSection({ onOpenLightbox }) {
                   />
                 </span>
               </button>
-              <figcaption className="px-4 py-3 border-t border-[var(--hairline-on-dark)] flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-ink-on-dark/80">
+              <figcaption className="px-4 py-3 border-t border-[var(--hairline-on-dark)] flex items-center justify-between text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-ink-on-dark/85">
                 <span>{RAIZES_VIVAS.mannequin.label}</span>
                 <span aria-hidden="true">Zoom +</span>
               </figcaption>
@@ -139,21 +139,21 @@ export default function RaizesVivasSection({ onOpenLightbox }) {
         </div>
 
         {/* Cultural & Graphic Research Strip (All 6 remaining assets) */}
-        <div className="mt-16 pt-10 border-t border-[var(--hairline-on-dark)]">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-ink-on-dark/70">
+        <div className="mt-12 sm:mt-16 pt-8 sm:pt-10 border-t border-[var(--hairline-on-dark)]">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5 sm:mb-6">
+            <p className="text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] text-ink-on-dark/75 leading-snug">
               Pesquisa Iconográfica, Símbolos Adinkra &amp; Matéria-Prima
             </p>
-            <span className="text-[11px] uppercase tracking-[0.2em] tabular-nums text-ink-on-dark/60">
+            <span className="text-xs uppercase tracking-[0.18em] tabular-nums text-ink-on-dark/65">
               06 Estudos
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
             {RAIZES_VIVAS.graphicAssets.map((asset, idx) => {
               const isCutout = asset.src.endsWith('.png');
               return (
-                <figure key={asset.id} className="border border-[var(--hairline-on-dark)]">
+                <figure key={asset.id} className="flex flex-col border border-[var(--hairline-on-dark)]">
                   <button
                     type="button"
                     onClick={() =>
@@ -184,7 +184,7 @@ export default function RaizesVivasSection({ onOpenLightbox }) {
                       />
                     </span>
                   </button>
-                  <figcaption className="px-2.5 py-2 border-t border-[var(--hairline-on-dark)] text-[10px] uppercase tracking-[0.14em] text-ink-on-dark/75 truncate">
+                  <figcaption className="px-2.5 py-2 border-t border-[var(--hairline-on-dark)] text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.12em] leading-snug text-ink-on-dark/80 break-words">
                     {asset.caption}
                   </figcaption>
                 </figure>
